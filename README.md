@@ -45,15 +45,15 @@ scp username@bp1-login.acrc.bris.ac.uk:/user/work/username/Bristol_Bacteria_Meat
 ### 2. Groups identification and representatives selection
 In this stage, Sequence Groups Identification and Representative Sequences Selection.Rmd is used to investigate the relationships among the DNA sequences and determine how many distinct sequence groups are represented. Steps are as follows:
 
-•	Calculate pairwise distances between sequences. Both raw sequence distances and Jukes–Cantor model (JC69) distances are calculated.
-•	Perform principal coordinates analysis (PCoA) to explore the structure of the dataset.
-•	Plot the PCoA results, colouring points by food outlet.
-•	Use k-means clustering to assign sequences to groups. The primary k-means value (4) is estimated from the distribution of points in PCoA plot.
-•	Use silhouette analysis to assess the clustering and help determine an appropriate number of groups. The optimized k-means value is 5.
-•	Produce a second PCoA plot, colouring points by inferred sequence group.
-•	Compare the distribution of these groups with the food outlet information and justify clustering choice.
-•	Select one representative sequence from each group for detailed analysis. Sequences that are genetically closest with other sequences in its cluster (with the smallest distance to others) are selected as representatives.
-•	Selected representatives are saved in representative_sequences.fasta.
+####  •	Calculate pairwise distances between sequences. Both raw sequence distances and Jukes–Cantor model (JC69) distances are calculated.
+####  •	Perform principal coordinates analysis (PCoA) to explore the structure of the dataset.
+####  •	Plot the PCoA results, colouring points by food outlet.
+####  •	Use k-means clustering to assign sequences to groups. The primary k-means value (4) is estimated from the distribution of points in PCoA plot.
+####  •	Use silhouette analysis to assess the clustering and help determine an appropriate number of groups. The optimized k-means value is 5.
+####  •	Produce a second PCoA plot, colouring points by inferred sequence group.
+####  •	Compare the distribution of these groups with the food outlet information and justify clustering choice.
+####  •	Select one representative sequence from each group for detailed analysis. Sequences that are genetically closest with other sequences in its cluster (with the smallest distance to others) are selected as representatives.
+####  •	Selected representatives are saved in representative_sequences.fasta.
 
 ### 3. ORFs prediction and translation
 In this stage, plausible open reading frames (ORFs) in each representative sequence are identified, the most appropriate ORFs are selected, and the DNA sequences are translated to protein sequences in ORFs prediction and translation.ipynb.
@@ -69,32 +69,32 @@ Parameter settings for identifing and selecting ORFs are as follows:
 Translated protein sequences are saved in translated.fas.
 
 ### 4. Bacterial taxa investigation
-In this stage, the translated proteins were searched against the NCBI non-redundant (NR) protein database using BLASTP. Steps are as follows:
+In this stage, the translated proteins were searched against the non-redundant (NR) protein database using NIH BLASTP. Steps are as follows:
 
-•	Identify the protein encoded by the sequences and summarise the evidence supporting identification.
-•	Select four appropriate reference sequences for each representative sequence, aiming to include taxonomic breadth where possible. Sequence similarity, taxonomic identity and annotation are considered when selecting reference sequences.
-•	Choose an appropriate outgroup for the whole dataset. A DNA-directed RNA polymerase subunit beta (RpoB) sequence from Fusobacteriati group is selected as outgroup because all of the five representatives are probably from Bacillati group.
+####  •	Identify the protein encoded by the sequences and summarise the evidence supporting identification.
+####  •	Select four appropriate reference sequences for each representative sequence, aiming to include taxonomic breadth where possible. Sequence similarity, taxonomic identity and annotation are considered when selecting reference sequences.
+####  •	Choose an appropriate outgroup for the whole dataset. A DNA-directed RNA polymerase subunit beta (RpoB) sequence from Fusobacteriati group is selected as outgroup because all of the five representatives are probably from Bacillati group.
 
 The settings, inputs and outcomes of BLASTP, as well as the reference sequences and outgroup are recorded in BLASTP file. The orignial reference sequences for each representative are saved in txt files, and catREFERENCE.py is used to save all reference sequences in a fasta file (output file is all_reference_sequences.fasta). Outgroup sequence is saved in outgroup.faa.
 
 ### 5. Multiple Sequences Alignment
 In this stage, a multiple sequence alignment containing 5 representative sequences, 20 selected reference sequences and 1 outgroup is constructed in Multiple Sequence Alignment.Rmd. Steps are as follows:
 
-•	All sequences are combined together in a dataset to facilitate the further phylogenetic analysis.
-•	Perform Multiple Sequence Alignment using ClustalW through the R msa package.
-•	Alignment quality is visualized and alignments are saved in bacteria_alignment.rds.
+####  •	All sequences are combined together in a dataset to facilitate the further phylogenetic analysis.
+####  •	Perform Multiple Sequence Alignment using ClustalW through the R msa package.
+####  •	Alignment quality is visualized and alignments are saved in bacteria_alignment.rds.
 
 ### 6. Phylogenetic analysis
 In this stage, phylogenetic trees are estimated using different models (JTT and LG) and methods (distance and Maximum-likelihood) while the outgroup is used to root the trees. The optimized tree is selected by comparing the AIC values of different models. Steps are as follows:
 
-•	Calculate pairwise protein sequence distances using Jones-Taylor-Thornton (JTT) model, an unconstrained, reference model.
-•	Estimate a neighbour-joining tree as an initial phylogenetic hypothesis, rooted using the selected outgroup. 
-•	Perform Maximum-likelihood phylogenetic inference using the JTT and Le-Gascuel (LG) models.
-•	Compared models using AIC value. The LG model is preferred as the result.
-•	Estimate the support for the edges in the LG tree and plot the result, labeling tips with bootstrap support values.
-•	Interpret the phylogenetic tree using bootstrap support values.
-•	Relate findings to the food outlets.
-•	Discuss the strength of the evidence and limitations in analysis.
+####  •	Calculate pairwise protein sequence distances using Jones-Taylor-Thornton (JTT) model, an unconstrained, reference model.
+####  •	Estimate a neighbour-joining tree as an initial phylogenetic hypothesis, rooted using the selected outgroup. 
+####  •	Perform Maximum-likelihood phylogenetic inference using the JTT and Le-Gascuel (LG) models.
+####  •	Compared models using AIC value. The LG model is preferred as the result.
+####  •	Estimate the support for the edges in the LG tree and plot the result, labeling tips with bootstrap support values.
+####  •	Interpret the phylogenetic tree using bootstrap support values.
+####  •	Relate findings to the food outlets.
+####  •	Discuss the strength of the evidence and limitations in analysis.
 
 ## Results
 
