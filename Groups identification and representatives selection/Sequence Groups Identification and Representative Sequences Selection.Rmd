@@ -311,7 +311,7 @@ A higher mean silhouette width generally indicates better-separated clusters. Ho
 
 ```{r}
 # points colured by kmeans cluster
-ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Clusters)) +
+PCoA_cluster <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Clusters)) +
   geom_point(size = 3, alpha = 0.9) +
   labs(
     x = paste0("PCoA1 (", round(variance[1], 1), "%)"),
@@ -320,6 +320,8 @@ ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Clusters)) +
     colour = "Cluster"
   ) +
   theme_classic()
+PCoA_cluster
+ggsave(plot = PCoA_cluster, "D:/Bioinformatics_MSc/Introduction to Bioinformatics/Mystery Meat Report/Bristol-Bacteria-Meat-Mystery-Project/plots/PCoA_cluster.png")
 ```
 
 ### 6.4 replotting the PCoA coloured with food outlets information to compare the distribution

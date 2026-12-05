@@ -220,12 +220,74 @@ bs <- bootstrap.pml(fitLG, bs=100, multicore = T, optNni=TRUE, control = pml.con
 rooted_LGtree <- clade_support(trees = bs, con = rooted_LGtree, digits = 2)
 
 #Plot tree and support values
-plot(rooted_LGtree, cex = 0.6, no.margin = TRUE, use.edge.length = F)
-nodelabels(text = paste0(
-    seq_len(rooted_LGtree$Nnode) + Ntip(rooted_LGtree),
-    "-",
-    rooted_LGtree$node.label
-  ), col = "darkred", cex = 0.6, frame = "none")
+tree_plot <- rooted_LGtree
+
+# Save original tip labels
+original_labels <- tree_plot$tip.label
+
+# Shorten reference labels to accession numbers
+short_labels <- sub(" .*", "", original_labels)
+
+# Identify the five representative sequences
+rep_ids <- c(
+  "outlet_05_seq033",
+  "outlet_02_seq053",
+  "outlet_08_seq092",
+  "outlet_01_seq068",
+  "outlet_05_seq074"
+)
+
+# Replace representative labels with their IDs
+for (id in rep_ids) {
+  short_labels[grepl(
+    gsub("_", "[ _]", id),
+    original_labels,
+    ignore.case = TRUE
+  )] <- id
+}
+
+tree_plot$tip.label <- short_labels
+
+# Colour representative sequences
+tip_col <- ifelse(
+  tree_plot$tip.label %in% rep_ids,
+  "blue",
+  "black"
+)
+
+# Bootstrap support percentages
+bs_values <- as.numeric(tree_plot$node.label) * 100
+
+bs_labels <- ifelse(
+  !is.na(bs_values) & bs_values >= 50,
+  paste0(round(bs_values), "%"),
+  ""
+)
+
+# Increase plot size and spacing
+par(mar = c(3, 3, 4, 3))
+
+plot(
+  tree_plot,
+  type = "phylogram",
+  direction = "rightwards",
+  use.edge.length = FALSE,
+  cex = 0.8,
+  font = 1,
+  tip.color = tip_col,
+  label.offset = 0.4,
+  no.margin = FALSE,
+  main = "Maximum-Likelihood Phylogeny of Bacterial RpoB Proteins (LG)"
+)
+
+# Add bootstrap support
+nodelabels(
+  text = bs_labels,
+  col = "darkred",
+  cex = 0.6,
+  frame = "none",
+  adj = c(1.2, -0.3)
+)
 ```
 
 ## 11. Interpreting the phylogenetic tree
@@ -346,15 +408,15 @@ pcoa_df$outlets <- sub(
   pcoa_df$Sequence
 )
 
-ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = outlets)) +
+PCoA_outlet <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = outlets)) +
   geom_point(size = 3, alpha = 0.5) +
   labs(
     x = paste0("PCoA1 (", round(variance[1], 1), "%)"),
     y = paste0("PCoA2 (", round(variance[2], 1), "%)"),
-    title = "K-means Clustering of Bacteria Meat",
-    colour = "colour = Food outlets"
+    title = "K-means Clustering of Bacteria Meat"
   ) +
   theme_classic()
+ggsave(plot = PCoA_outlet, "D:/Bioinformatics_MSc/Introduction to Bioinformatics/Mystery Meat Report/Bristol-Bacteria-Meat-Mystery-Project/plots/PCoA_outlet.png")
 ```
 
 Next, we will inspect the relationship between outlets and clusters:
@@ -374,5 +436,8 @@ Overall, the distribution of bacterial groups varied among the eight food outlet
 
 ## Discussion
 
+The evidences from sequence clustering, BLASTP results and phylogenetic analysis showed high consistency in supporting the bacterial distribution among food outlets. BLASTP identified DNA-directed RNA polymerase subunit beta (RpoB) homologues with high amino acid sequence identities (95.01–99.92%) and 100% query coverage among the selected reference sequences. Furthermore, the phylogenetic tree placed the five representative sequences within groups associated with Micrococcus, Bifidobacterium, Lactiplantibacillus, Staphylococcus and Brachybacterium with high bootstrap support values, supporting their possible taxonomic identification. For instance, selected clades containing the Micrococcus-, Staphylococcus- and Brachybacterium-associated representatives received strong support (100%). Although certain internal relationships within the Bifidobacterium and Lactiplantibacillus groups received lower support (43% and 63%, respectively), the broader genus-level groupings were more strongly supported. The five bacteria groups were also consist with the optimized number of clusters obtained through silhouette analysis. Furthermore, all homologues of each representative identified by BLASTP searches against the NCBI non-redundant (NR) protein database were restricted to a single bacterial group, supporting the results of sequence clustering.
 
+However, limitations in this analysis should also be considered. First, the selected most appropriate ORF for each representative are identical with the representative sequence itself, which might due to the quality-trimming of reads in laboratory. Therefore, the reliability of BLASTP results is based on the correctness of pre-process of sequences, such as quality-trimming. Second, the reference sequences were selected to include taxonomic breadth, while the relationships between the reference sequences and the representatives were not equally close, resulting in bootstrap support value differences in phylogenetic clades. Also, the bootstrap analysis used 100 replicates, which provided preliminary support estimates, while more replicates might make the estimated tree more reliable. Third, although the LG model showed a better AIC value than JTT model, there might be more suitable models fitting the data. Finally, the distribution of bacterial sequence groups among food outlets was concluded based on the sequence counts in each outlet, which may not accurately reflect the abundance or complete distribution of bacterial taxa if the sampling process was not randomly conducted.
 
+Overall, the agreement among sequence clustering, BLASTP identification and phylogenetic analysis provides substantial evidence for five genetically distinct bacterial sequence groups with different distributions across food outlets. However, the inferred taxonomic identities and outlet-associated patterns should remain provisional, and further genomic, microbiological and epidemiological evidence would be required to confirm species identities or establish potential sources of contamination.
