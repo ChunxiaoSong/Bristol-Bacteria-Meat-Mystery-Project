@@ -226,7 +226,11 @@ tree_plot <- rooted_LGtree
 original_labels <- tree_plot$tip.label
 
 # Shorten reference labels to accession numbers
-short_labels <- sub(" .*", "", original_labels)
+short_labels <- paste0(
+  sub(" .*", "", original_labels),
+  " ",
+  sub(".*\\[([^]]+)\\].*", "\\1", original_labels)
+)
 
 # Identify the five representative sequences
 rep_ids <- c(
